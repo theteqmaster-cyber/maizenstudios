@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maizen Studios — Blender 3D Inspector</title>
+  <style>
+    :root {
+      --bg-0: #090c11;
+      --bg-1: #11161f;
+      --bg-2: #171e2a;
+      --bg-3: #1f2938;
+      --border: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-0: #f3f6fb;
+      --text-1: #a4b1c5;
+      --text-2: #6c7a90;
+      --amber: #ff9a3c;
+      --green: #2eff8b;
+      --red: #ff3b4e;
+      --cyan: #38bdf8;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-0);
+      color: var(--text-0);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      user-select: none;
+    }
+
+    /* Top Bar */
+    .topbar {
+      height: 48px;
+      background: var(--bg-1);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 13px;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 10px var(--amber);
+    }
+    .brand-sub {
+      color: var(--text-2);
+      font-weight: 500;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+    }
+    .mode-tabs {
+      display: flex;
+      background: var(--bg-0);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .mode-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-1);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .mode-tab:hover { color: var(--text-0); background: rgba(255,255,255,0.04); }
+    .mode-tab.active { background: var(--bg-3); color: var(--amber); }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-2);
+    }
+    .pill-btn {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      color: var(--text-1);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .pill-btn:hover { border-color: var(--border-strong); color: var(--text-0); }
+    .pill-btn.active { border-color: var(--amber); color: var(--amber); background: rgba(255, 154, 60, 0.1); }
+    .pill-btn.green.active { border-color: var(--green); color: var(--green); background: rgba(46, 255, 139, 0.1); }
+
+    /* Main Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 276px 1fr 292px;
+      height: calc(100vh - 48px);
+      width: 100%;
+    }
+
+    /* Sidebars */
+    .sidebar {
+      background: var(--bg-1);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .sidebar.right {
+      border-right: none;
+      border-left: 1px solid var(--border);
+    }
+    .panel-scroll {
+      overflow-y: auto;
+      flex: 1;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel-scroll::-webkit-scrollbar { width: 6px; }
+    .panel-scroll::-webkit-scrollbar-thumb { background: var(--bg-3); border-radius: 3px; }
+
+    .section-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-2);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-list { display: flex; flex-direction: column; gap: 6px; }
+    .asset-card {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .asset-card:hover { border-color: var(--border-strong); background: var(--bg-3); }
+    .asset-card.active {
+      border-color: var(--amber);
+      background: rgba(255, 154, 60, 0.08);
+      box-shadow: inset 2px 0 0 var(--amber);
+    }
+    .asset-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .asset-name { font-weight: 600; color: var(--text-0); font-size: 12px; }
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.06);
+      color: var(--text-1);
+      white-space: nowrap;
+    }
+    .badge.char { color: var(--amber); background: rgba(255, 154, 60, 0.14); }
+    .badge.scene { color: var(--cyan); background: rgba(56, 189, 248, 0.14); }
+    .badge.prop { color: var(--green); background: rgba(46, 255, 139, 0.14); }
+    .badge.render { color: #d8b4fe; background: rgba(216, 180, 254, 0.14); }
+    .asset-meta {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-2);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Outliner */
+    .outliner-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 6px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-1);
+      gap: 6px;
+    }
+    .outliner-row:hover { background: rgba(255,255,255,0.04); color: var(--text-0); }
+    .outliner-row.hidden-obj { opacity: 0.42; }
+    .outliner-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      cursor: pointer;
+      flex: 1;
+    }
+    .eye-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-1);
+      border-radius: 4px;
+      width: 24px;
+      height: 20px;
+      font-size: 10px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .eye-btn:hover { border-color: var(--amber); color: var(--amber); }
+
+    /* Center Viewport Area */
+    .center-stage {
+      position: relative;
+      background: radial-gradient(circle at 50% 40%, #151c28 0%, #090c11 75%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .stage-panel {
+      position: absolute;
+      inset: 0;
+      display: none;
+    }
+    .stage-panel.active { display: flex; flex-direction: column; }
+
+    #viewport3d {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    #viewport3d canvas { display: block; width: 100%; height: 100%; }
+
+    /* Live 9:16 TikTok Framing Mask over 3D Viewport */
+    .tiktok-mask-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 12;
+    }
+    .tiktok-mask-layer.visible { display: flex; }
+    .tiktok-frame-box {
+      position: relative;
+      height: 90%;
+      aspect-ratio: 9 / 16;
+      border: 2px solid rgba(46, 255, 139, 0.85);
+      box-shadow: 0 0 0 9999px rgba(5, 7, 10, 0.62);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .tiktok-frame-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0.55;
+    }
+
+    /* Floating Viewport Toolbars */
+    .hud-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .hud-group {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(17, 22, 31, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 8px;
+    }
+    .hud-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-1);
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .hud-btn:hover { color: var(--text-0); background: rgba(255,255,255,0.06); }
+    .hud-btn.active { background: rgba(255, 154, 60, 0.16); color: var(--amber); border-color: rgba(255, 154, 60, 0.45); }
+    .hud-btn.green.active { background: rgba(46, 255, 139, 0.14); color: var(--green); border-color: rgba(46, 255, 139, 0.45); }
+
+    .hud-bottom {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .hud-status {
+      pointer-events: auto;
+      background: rgba(17, 22, 31, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-1);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .hud-status strong { color: var(--text-0); }
+
+    .slider-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-1);
+      padding: 0 6px;
+    }
+    .slider-inline input[type="range"] { width: 72px; accent-color: var(--amber); }
+
+    /* Drag & Drop Overlay */
+    .drop-overlay {
+      position: absolute;
+      inset: 14px;
+      border: 2px dashed var(--amber);
+      background: rgba(17, 22, 31, 0.9);
+      border-radius: 12px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 40;
+      pointer-events: none;
+    }
+    .drop-overlay.visible { display: flex; }
+
+    /* EEVEE Dailies 2D View */
+    .dailies-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+    .dailies-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(17, 22, 31, 0.8);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dailies-canvas {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: safe center;
+      padding: 18px;
+      overflow: auto;
+      gap: 18px;
+    }
+    .dailies-canvas.compare-grid {
+      justify-content: flex-start;
+    }
+    .render-frame-wrap {
+      position: relative;
+      height: calc(100vh - 155px);
+      max-height: 820px;
+      aspect-ratio: 9 / 16;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #000;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65);
+      flex-shrink: 0;
+    }
+    .render-frame-wrap.compare {
+      height: calc(100vh - 210px);
+      max-height: 620px;
+    }
+    .render-frame-wrap img.render-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .render-frame-wrap img.safe-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      display: none;
+    }
+    .render-frame-wrap img.safe-overlay.visible { display: block; }
+    .render-caption-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(9, 12, 17, 0.84);
+      border: 1px solid var(--border-strong);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-0);
+    }
+
+    /* Episodes & Specs View */
+    .docs-stage {
+      padding: 20px 24px;
+      overflow-y: auto;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      user-select: text;
+    }
+    .doc-card {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .doc-card h3 { margin: 0 0 6px; color: var(--amber); font-size: 14px; }
+    .doc-card pre {
+      margin: 10px 0 0;
+      padding: 12px;
+      background: var(--bg-0);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-1);
+      white-space: pre-wrap;
+      line-height: 1.5;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    /* Right Inspector Stats */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .stat-box {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 9px;
+    }
+    .stat-label { font-size: 10px; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.06em; }
+    .stat-val { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--text-0); margin-top: 2px; }
+
+    .mat-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 8px;
+      cursor: pointer;
+    }
+    .mat-row:hover { border-color: var(--border-strong); }
+    .mat-swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22);
+      flex-shrink: 0;
+    }
+    .mat-info { overflow: hidden; flex: 1; }
+    .mat-name { font-family: var(--font-mono); font-size: 11px; color: var(--text-0); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mat-props { font-family: var(--font-mono); font-size: 10px; color: var(--text-2); }
+
+    .cmd-box {
+      background: var(--bg-0);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--green);
+      user-select: all;
+      word-break: break-all;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--bg-2);
+      border: 1px solid var(--amber);
+      color: var(--text-0);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.18s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .anim-bar {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+    .anim-bar.visible { display: flex; }
+    select.hud-select {
+      background: var(--bg-2);
+      color: var(--text-0);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 3px 6px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+    }
+  </style>
+
+  <!-- Modern 2026 Three.js r188 ESM Import Map (AgXToneMapping + RoomEnvironment + GLTFLoader) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Studio Header -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>MAIZEN STUDIOS</span>
+      <span class="brand-sub" id="seriesBadge">RELAY 09 // 3D INSPECTOR</span>
+    </div>
+
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-tab="3d">3D Viewport</button>
+      <button class="mode-tab" data-tab="dailies">EEVEE Dailies (9:16)</button>
+      <button class="mode-tab" data-tab="docs">Scripts &amp; Law</button>
+    </div>
+
+    <div class="topbar-right">
+      <span id="syncStamp">Synced: —</span>
+      <button class="pill-btn" id="btnCopySync" title="Copy Blender sync command">Copy Sync Cmd</button>
+      <button class="pill-btn" id="btnScreenshot" title="Save 3D viewport PNG (S)">Snap PNG</button>
+    </div>
+  </header>
+
+  <!-- Main 3-Column Studio Workspace -->
+  <main class="workspace">
+    <!-- Left Sidebar: Blends, 3D Models, Dailies, Outliner -->
+    <aside class="sidebar left">
+      <div class="panel-scroll">
+        <div>
+          <div class="section-title">
+            <span>.blend Files</span>
+            <span id="blendCount">0</span>
+          </div>
+          <div class="card-list" id="blendList"></div>
+        </div>
+
+        <div>
+          <div class="section-title">
+            <span>3D Models &amp; Characters</span>
+            <span id="modelCount">0</span>
+          </div>
+          <div class="card-list" id="modelList"></div>
+        </div>
+
+        <div>
+          <div class="section-title">
+            <span>EEVEE Render Dailies</span>
+            <span id="dailyCount">0</span>
+          </div>
+          <div class="card-list" id="dailyList"></div>
+        </div>
+
+        <div id="outlinerSection">
+          <div class="section-title">
+            <span>3D Scene Outliner</span>
+            <button class="pill-btn" id="btnShowAllMeshes" style="padding:2px 6px;font-size:10px;">Show All</button>
+          </div>
+          <div id="outlinerList"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Stage -->
+    <section class="center-stage" id="centerStage">
+      <!-- TAB 1: Interactive 3D Viewport -->
+      <div class="stage-panel active" id="panel-3d">
+        <div id="viewport3d">
+          <!-- Floating Top Controls -->
+          <div class="hud-top">
+            <div class="hud-group" id="shadingGroup">
+              <button class="hud-btn active" data-shade="pbr">PBR (AgX)</button>
+              <button class="hud-btn" data-shade="clay">Clay</button>
+              <button class="hud-btn" data-shade="wire">Wireframe</button>
+              <button class="hud-btn" data-shade="normals">Normals</button>
+              <button class="hud-btn" data-shade="wireoverlay">Wire+PBR</button>
+            </div>
+
+            <div class="hud-group" id="lightGroup">
+              <button class="hud-btn active" data-light="studio">Studio IBL</button>
+              <button class="hud-btn" data-light="normal">Relay Warm</button>
+              <button class="hud-btn" data-light="red">Alert Red</button>
+              <button class="hud-btn" data-light="green">Airlock Green</button>
+            </div>
+
+            <div class="hud-group">
+              <button class="hud-btn" id="btnCutaway" title="Hide outer booth walls to inspect interior">Cutaway Walls</button>
+              <button class="hud-btn green" id="btnMask916" title="Overlay 9:16 TikTok safe zone on 3D view">9:16 Safe Zone</button>
+              <button class="hud-btn active" id="btnGrid" title="Toggle floor grid (G)">Grid</button>
+              <button class="hud-btn" id="btnTurntable" title="Toggle auto-orbit turntable (Space)">Spin</button>
+              <button class="hud-btn" id="btnResetCam" title="Reset camera (R)">Reset</button>
+            </div>
+          </div>
+
+          <!-- 9:16 TikTok Safe-Zone Mask Overlay -->
+          <div class="tiktok-mask-layer" id="tiktokMask3d">
+            <div class="tiktok-frame-box">
+              <img id="safeZoneImg3d" alt="TikTok 9:16 Safe Zone" />
+            </div>
+          </div>
+
+          <!-- Drag & Drop Zone -->
+          <div class="drop-overlay" id="dropOverlay">
+            <div style="font-size:18px;font-weight:700;color:var(--amber);">Drop any .glb or .gltf file</div>
+            <div style="color:var(--text-1);font-family:var(--font-mono);font-size:12px;">Inspect immediately in AgX 3D Viewport</div>
+          </div>
+
+          <!-- Floating Bottom Telemetry & Exposure -->
+          <div class="hud-bottom">
+            <div class="hud-status">
+              <span>Active: <strong id="hudActiveModel">Loading...</strong></span>
+              <span>Tris: <strong id="hudTris">—</strong></span>
+              <span>Keys: <strong>LMB</strong> Orbit · <strong>RMB</strong> Pan · <strong>Space</strong> Spin · <strong>R</strong> Reset</span>
+            </div>
+
+            <div class="hud-group">
+              <div class="anim-bar" id="animBar">
+                <button class="hud-btn" id="btnAnimPlay">Play</button>
+                <select class="hud-select" id="animSelect"></select>
+              </div>
+              <div class="slider-inline">
+                <span>EXP</span>
+                <input type="range" id="expSlider" min="0.4" max="2.4" step="0.05" value="1.15" />
+                <span id="expVal">1.15</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: EEVEE Next 9:16 Render Dailies -->
+      <div class="stage-panel" id="panel-dailies">
+        <div class="dailies-stage">
+          <div class="dailies-toolbar">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong id="dailyActiveTitle" style="color:var(--amber);">EEVEE Next Dailies</strong>
+              <span class="badge render" id="dailyActiveMeta">9:16 Vertical</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button class="pill-btn green active" id="btnDailySafeZone">TikTok Safe Zone</button>
+              <div class="slider-inline">
+                <span>Overlay</span>
+                <input type="range" id="safeOpacitySlider" min="0.1" max="0.95" step="0.05" value="0.55" />
+              </div>
+              <button class="pill-btn" id="btnDailyCompare">Compare All Moods</button>
+            </div>
+          </div>
+          <div class="dailies-canvas" id="dailiesCanvas"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Scripts, Law & Production Docs -->
+      <div class="stage-panel" id="panel-docs">
+        <div class="docs-stage" id="docsStage"></div>
+      </div>
+    </section>
+
+    <!-- Right Sidebar: Blender Technical Inspector & Materials -->
+    <aside class="sidebar right">
+      <div class="panel-scroll">
+        <div>
+          <div class="section-title"><span>Live 3D Geometry</span></div>
+          <div class="stat-grid">
+            <div class="stat-box"><div class="stat-label">Meshes</div><div class="stat-val" id="statMeshes">—</div></div>
+            <div class="stat-box"><div class="stat-label">Triangles</div><div class="stat-val" id="statTris">—</div></div>
+            <div class="stat-box"><div class="stat-label">Vertices</div><div class="stat-val" id="statVerts">—</div></div>
+            <div class="stat-box"><div class="stat-label">Size (m)</div><div class="stat-val" id="statSize">—</div></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-title"><span>Blender File Specs</span></div>
+          <div class="stat-grid">
+            <div class="stat-box"><div class="stat-label">Engine</div><div class="stat-val" id="specEngine" style="font-size:11px;">—</div></div>
+            <div class="stat-box"><div class="stat-label">Output</div><div class="stat-val" id="specRes" style="font-size:11px;">—</div></div>
+            <div class="stat-box"><div class="stat-label">Color</div><div class="stat-val" id="specColor" style="font-size:11px;">—</div></div>
+            <div class="stat-box"><div class="stat-label">Cams / Lights</div><div class="stat-val" id="specRig" style="font-size:11px;">—</div></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-title">
+            <span>Blender Materials</span>
+            <span id="matCount">0</span>
+          </div>
+          <div class="card-list" id="matList"></div>
+        </div>
+
+        <div>
+          <div class="section-title"><span>Studio HTML Law — Sync Cmd</span></div>
+          <div class="cmd-box">./scripts/sync_studio.sh</div>
+          <p style="color:var(--text-2);font-size:11px;line-height:1.45;margin:8px 0 0;">
+            Run after any Blender edit to refresh .glb turntables, EEVEE lighting dailies, and scene stats. Drag &amp; drop any <code>.glb</code> directly into the viewport to quick-check raw exports.
+          </p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Auto-generated studio bundle (enables zero-CORS file:// double-click!) -->
+  <script src="studio/studio_data.js"></script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const DATA = window.MAIZEN_STUDIO_DATA || null;
+    const state = {
+      activeTab: '3d',
+      activeBlendIdx: 0,
+      activeModelId: null,
+      activeDailyId: null,
+      shading: 'pbr',
+      lighting: 'studio',
+      cutaway: false,
+      turntable: false,
+      showGrid: true,
+      mask916: false,
+      dailySafeZone: true,
+      dailySafeOpacity: 0.55,
+      dailyCompare: false,
+      loadedRoot: null,
+      originalMaterials: new Map(),
+      wireOverlays: [],
+      mixer: null,
+      clips: [],
+      animPlaying: false,
+      defaultCamPos: new THREE.Vector3(2.2, 1.8, 3.0),
+      defaultTarget: new THREE.Vector3(0, 0.9, 0),
+    };
+
+    // UI Helpers
+    const $ = (id) => document.getElementById(id);
+    function toast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function base64ToArrayBuffer(b64) {
+      const bin = atob(b64);
+      const len = bin.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes.buffer;
+    }
+
+    function safeZoneSrc() {
+      if (!DATA?.safeZoneOverlay) return '';
+      if (DATA.safeZoneOverlay.inlineBase64) {
+        return `data:image/png;base64,${DATA.safeZoneOverlay.inlineBase64}`;
+      }
+      return DATA.safeZoneOverlay.relativePath || '';
+    }
+
+    // ------------------------------------------------------------------
+    // Three.js r188 WebGL2 Scene Setup (AgX + RoomEnvironment + Lights)
+    // ------------------------------------------------------------------
+    const container = $('viewport3d');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b0f16);
+
+    const camera = new THREE.PerspectiveCamera(42, 1, 0.05, 120);
+    camera.position.copy(state.defaultCamPos);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.AgXToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.copy(state.defaultTarget);
+
+    // PMREM Studio Room Environment (prevents dark PBR metals/visors)
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const studioEnvTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = studioEnvTex;
+
+    // Floor Grid & Axes
+    const gridGroup = new THREE.Group();
+    const grid = new THREE.GridHelper(12, 24, 0x3a475c, 0x1c2432);
+    gridGroup.add(grid);
+    const axes = new THREE.AxesHelper(0.75);
+    axes.position.y = 0.005;
+    gridGroup.add(axes);
+    scene.add(gridGroup);
+
+    // Real-time Lighting Presets Group
+    const lightRig = new THREE.Group();
+    scene.add(lightRig);
+
+    function applyLightingPreset(preset) {
+      state.lighting = preset;
+      while (lightRig.children.length) lightRig.remove(lightRig.children[0]);
+
+      if (preset === 'studio') {
+        scene.background = new THREE.Color(0x10151f);
+        scene.environment = studioEnvTex;
+        scene.environmentIntensity = 0.9;
+        const hemi = new THREE.HemisphereLight(0xdce8ff, 0x1e2430, 1.0);
+        const key = new THREE.DirectionalLight(0xfff4e6, 2.2);
+        key.position.set(4, 6, 5);
+        key.castShadow = true;
+        const rim = new THREE.DirectionalLight(0x6ec6ff, 1.1);
+        rim.position.set(-4, 4, -4);
+        lightRig.add(hemi, key, rim);
+      } else if (preset === 'normal') {
+        scene.background = new THREE.Color(0x070b10);
+        scene.environment = studioEnvTex;
+        scene.environmentIntensity = 0.25;
+        const warmKey = new THREE.SpotLight(0xffb466, 32, 16, Math.PI / 3, 0.55, 1.4);
+        warmKey.position.set(0.3, 3.2, 0.6);
+        const tealRim = new THREE.DirectionalLight(0x3b8ed6, 1.4);
+        tealRim.position.set(-3, 2.5, -3);
+        const crtFill = new THREE.PointLight(0xff8424, 8, 8, 1.5);
+        crtFill.position.set(0.8, 1.3, 1.2);
+        lightRig.add(warmKey, tealRim, crtFill);
+      } else if (preset === 'red') {
+        scene.background = new THREE.Color(0x090406);
+        scene.environment = studioEnvTex;
+        scene.environmentIntensity = 0.16;
+        const alertSpot = new THREE.SpotLight(0xff2020, 46, 16, Math.PI / 2.6, 0.5, 1.3);
+        alertSpot.position.set(0.2, 3.4, 1.2);
+        const coldRim = new THREE.DirectionalLight(0x2868a8, 0.9);
+        coldRim.position.set(3, 2, -2);
+        lightRig.add(alertSpot, coldRim);
+      } else if (preset === 'green') {
+        scene.background = new THREE.Color(0x040b08);
+        scene.environment = studioEnvTex;
+        scene.environmentIntensity = 0.18;
+        const greenFlood = new THREE.SpotLight(0x22ff7a, 48, 18, Math.PI / 2.5, 0.55, 1.3);
+        greenFlood.position.set(-0.6, 2.6, -2.5);
+        const warmDim = new THREE.PointLight(0xff8424, 5, 8, 1.5);
+        warmDim.position.set(0.9, 1.2, 1.4);
+        lightRig.add(greenFlood, warmDim);
+      }
+
+      document.querySelectorAll('#lightGroup .hud-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.light === preset);
+      });
+    }
+    applyLightingPreset('studio');
+
+    // Shading Modes
+    const clayMat = new THREE.MeshStandardMaterial({ color: 0xc9bfb3, roughness: 0.72, metalness: 0.05 });
+    const wireMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true });
+    const normalMat = new THREE.MeshNormalMaterial();
+    const wireOverlayMat = new THREE.MeshBasicMaterial({ color: 0x2eff8b, wireframe: true, transparent: true, opacity: 0.25 });
+
+    function clearWireOverlays() {
+      state.wireOverlays.forEach((o) => {
+        if (o.parent) o.parent.remove(o);
+      });
+      state.wireOverlays = [];
+    }
+
+    function applyShadingMode(mode) {
+      state.shading = mode;
+      clearWireOverlays();
+      if (state.loadedRoot) {
+        state.loadedRoot.traverse((child) => {
+          if (!child.isMesh || child.userData._isWireOverlay) return;
+          const orig = state.originalMaterials.get(child.uuid);
+          if (mode === 'pbr') {
+            child.material = orig;
+          } else if (mode === 'clay') {
+            child.material = clayMat;
+          } else if (mode === 'wire') {
+            child.material = wireMat;
+          } else if (mode === 'normals') {
+            child.material = normalMat;
+          } else if (mode === 'wireoverlay') {
+            child.material = orig;
+            const ov = new THREE.Mesh(child.geometry, wireOverlayMat);
+            ov.userData._isWireOverlay = true;
+            child.add(ov);
+            state.wireOverlays.push(ov);
+          }
+        });
+      }
+      document.querySelectorAll('#shadingGroup .hud-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.shade === mode);
+      });
+    }
+
+    // Cutaway Walls Helper (lets you orbit cleanly inside enclosed rooms)
+    const CUTAWAY_KEYWORDS = ['frontwall', 'ceiling', 'rightwall', 'leftwall', 'rib_ceiling', 'rib_right'];
+    function applyCutaway(enabled) {
+      state.cutaway = enabled;
+      $('btnCutaway').classList.toggle('active', enabled);
+      if (!state.loadedRoot) return;
+      state.loadedRoot.traverse((obj) => {
+        const lower = (obj.name || '').toLowerCase();
+        if (CUTAWAY_KEYWORDS.some((k) => lower.includes(k))) {
+          obj.visible = !enabled;
+        }
+      });
+      renderOutliner();
+    }
+
+    // Load & Frame GLB Model
+    const loader = new GLTFLoader();
+
+    function clearCurrentModel() {
+      clearWireOverlays();
+      if (state.loadedRoot) {
+        scene.remove(state.loadedRoot);
+        state.loadedRoot = null;
+      }
+      state.originalMaterials.clear();
+      state.mixer = null;
+      state.clips = [];
+      state.animPlaying = false;
+      $('animBar').classList.remove('visible');
+    }
+
+    function mountGltf(gltf, title, mode = 'turntable') {
+      clearCurrentModel();
+      const root = gltf.scene;
+      state.loadedRoot = root;
+
+      let meshCount = 0;
+      let triCount = 0;
+      let vertCount = 0;
+
+      root.traverse((child) => {
+        if (child.isMesh) {
+          meshCount++;
+          child.castShadow = true;
+          child.receiveShadow = true;
+          state.originalMaterials.set(child.uuid, child.material);
+          const geo = child.geometry;
+          if (geo) {
+            if (geo.attributes.position) vertCount += geo.attributes.position.count;
+            if (geo.index) triCount += geo.index.count / 3;
+            else if (geo.attributes.position) triCount += geo.attributes.position.count / 3;
+          }
+        }
+      });
+
+      // Recenter nicely at origin with bottom sitting on grid Y=0
+      const box = new THREE.Box3().setFromObject(root);
+      const size = new THREE.Vector3();
+      const center = new THREE.Vector3();
+      box.getSize(size);
+      box.getCenter(center);
+      root.position.x -= center.x;
+      root.position.z -= center.z;
+      root.position.y -= box.min.y;
+
+      scene.add(root);
+
+      // Frame camera smoothly
+      const maxDim = Math.max(size.x, size.y, size.z, 0.5);
+      const dist = maxDim * (mode === 'scene' ? 1.55 : 1.9);
+      state.defaultTarget.set(0, size.y * 0.48, 0);
+      state.defaultCamPos.set(dist * 0.58, size.y * 0.62 + dist * 0.16, dist * 0.85);
+      camera.position.copy(state.defaultCamPos);
+      controls.target.copy(state.defaultTarget);
+      controls.update();
+
+      // Auto-cutaway outer walls when viewing an enclosed full scene so interior is immediately visible!
+      applyCutaway(mode === 'scene');
+      applyShadingMode(state.shading);
+
+      // Setup animations if present
+      if (gltf.animations && gltf.animations.length > 0) {
+        state.mixer = new THREE.AnimationMixer(root);
+        state.clips = gltf.animations;
+        const sel = $('animSelect');
+        sel.innerHTML = '';
+        state.clips.forEach((c, i) => {
+          const opt = document.createElement('option');
+          opt.value = i;
+          opt.textContent = c.name || `Clip ${i + 1}`;
+          sel.appendChild(opt);
+        });
+        $('animBar').classList.add('visible');
+        playClip(0);
+      }
+
+      // Update live stats
+      $('hudActiveModel').textContent = title;
+      $('hudTris').textContent = Math.round(triCount).toLocaleString();
+      $('statMeshes').textContent = meshCount.toLocaleString();
+      $('statTris').textContent = Math.round(triCount).toLocaleString();
+      $('statVerts').textContent = vertCount.toLocaleString();
+      $('statSize').textContent = `${size.x.toFixed(2)}×${size.y.toFixed(2)}×${size.z.toFixed(2)}`;
+
+      renderOutliner();
+    }
+
+    function playClip(idx) {
+      if (!state.mixer || !state.clips[idx]) return;
+      state.mixer.stopAllAction();
+      const action = state.mixer.clipAction(state.clips[idx]);
+      action.play();
+      state.animPlaying = true;
+      $('btnAnimPlay').textContent = 'Pause';
+    }
+
+    function loadModelEntry(model) {
+      state.activeModelId = model.id;
+      highlightLists();
+      switchTab('3d');
+      $('hudActiveModel').textContent = `Loading ${model.title}...`;
+
+      if (model.inlineBase64) {
+        try {
+          const buf = base64ToArrayBuffer(model.inlineBase64);
+          loader.parse(
+            buf,
+            '',
+            (gltf) => mountGltf(gltf, model.title, model.mode),
+            (err) => {
+              console.error(err);
+              toast('Failed to parse embedded GLB');
+            }
+          );
+          return;
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      loader.load(
+        model.relativePath,
+        (gltf) => mountGltf(gltf, model.title, model.mode),
+        undefined,
+        (err) => {
+          console.error(err);
+          toast('Large GLB needs local server — run ./scripts/serve_studio.sh');
+        }
+      );
+    }
+
+    // Outliner Rendering
+    function renderOutliner() {
+      const list = $('outlinerList');
+      list.innerHTML = '';
+      if (!state.loadedRoot) return;
+      const items = [];
+      state.loadedRoot.traverse((obj) => {
+        if (obj.isMesh && !obj.userData._isWireOverlay) items.push(obj);
+      });
+      items.sort((a, b) => a.name.localeCompare(b.name));
+      items.forEach((obj) => {
+        const row = document.createElement('div');
+        row.className = `outliner-row${obj.visible ? '' : ' hidden-obj'}`;
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'outliner-name';
+        nameSpan.textContent = obj.name || '(mesh)';
+        nameSpan.title = `Click to focus ${obj.name}`;
+        nameSpan.onclick = () => focusObject(obj);
+
+        const eyeBtn = document.createElement('button');
+        eyeBtn.className = 'eye-btn';
+        eyeBtn.textContent = obj.visible ? '●' : '○';
+        eyeBtn.title = obj.visible ? 'Hide mesh' : 'Show mesh';
+        eyeBtn.onclick = (e) => {
+          e.stopPropagation();
+          obj.visible = !obj.visible;
+          renderOutliner();
+        };
+
+        row.append(nameSpan, eyeBtn);
+        list.appendChild(row);
+      });
+    }
+
+    function focusObject(obj) {
+      const box = new THREE.Box3().setFromObject(obj);
+      if (box.isEmpty()) return;
+      const c = new THREE.Vector3();
+      const s = new THREE.Vector3();
+      box.getCenter(c);
+      box.getSize(s);
+      const d = Math.max(s.x, s.y, s.z, 0.35) * 2.4;
+      controls.target.copy(c);
+      camera.position.set(c.x + d * 0.55, c.y + d * 0.35, c.z + d * 0.85);
+      controls.update();
+      toast(`Focused: ${obj.name}`);
+    }
+
+    // ------------------------------------------------------------------
+    // EEVEE Render Dailies (2D Vertical 9:16 Inspector)
+    // ------------------------------------------------------------------
+    function renderDailiesCanvas() {
+      const canvas = $('dailiesCanvas');
+      canvas.innerHTML = '';
+      canvas.classList.toggle('compare-grid', state.dailyCompare);
+      const blend = DATA?.blends?.[state.activeBlendIdx];
+      if (!blend || !blend.dailies?.length) {
+        canvas.innerHTML = '<div style="color:var(--text-2);font-family:var(--font-mono);">No EEVEE renders synced yet. Run ./scripts/sync_studio.sh</div>';
+        return;
+      }
+
+      const items = state.dailyCompare
+        ? blend.dailies
+        : [blend.dailies.find((d) => d.id === state.activeDailyId) || blend.dailies[0]];
+
+      const first = items[0];
+      $('dailyActiveTitle').textContent = state.dailyCompare ? `All EEVEE Dailies (${items.length})` : first.title;
+      $('dailyActiveMeta').textContent = state.dailyCompare ? 'Side-by-Side Comparison' : `${first.category} · ${first.camera}`;
+
+      const szSrc = safeZoneSrc();
+      items.forEach((d) => {
+        const wrap = document.createElement('div');
+        wrap.className = `render-frame-wrap${state.dailyCompare ? ' compare' : ''}`;
+
+        const img = document.createElement('img');
+        img.className = 'render-img';
+        img.src = d.inlineBase64 ? `data:image/png;base64,${d.inlineBase64}` : d.relativePath;
+        img.alt = d.title;
+
+        const overlay = document.createElement('img');
+        overlay.className = `safe-overlay${state.dailySafeZone ? ' visible' : ''}`;
+        overlay.style.opacity = state.dailySafeOpacity;
+        if (szSrc) overlay.src = szSrc;
+
+        const tag = document.createElement('div');
+        tag.className = 'render-caption-tag';
+        tag.textContent = d.title;
+
+        wrap.append(img, overlay, tag);
+        canvas.appendChild(wrap);
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // Scripts, Bible & Studio Law View
+    // ------------------------------------------------------------------
+    function renderDocsTab() {
+      const stage = $('docsStage');
+      stage.innerHTML = '';
+
+      const lawCard = document.createElement('div');
+      lawCard.className = 'doc-card';
+      lawCard.innerHTML = `
+        <h3>Maizen Studios — The Studio HTML Law</h3>
+        <div style="color:var(--text-1);line-height:1.55;">
+          Every time a <code>.blend</code> scene, character rig, prop, or lighting setup is created or updated, run
+          <code>./scripts/sync_studio.sh</code> to regenerate interactive <code>.glb</code> turntables, EEVEE Next 9:16 renders,
+          and scene telemetry inside <code>studio.html</code> before moving to the next shot.
+        </div>
+        <pre># Refresh studio.html from all .blend files:
+./scripts/sync_studio.sh
+
+# Optional local server (for huge >6MB GLBs):
+./scripts/serve_studio.sh</pre>
+      `;
+      stage.appendChild(lawCard);
+
+      (DATA?.episodes || []).forEach((ep) => {
+        const c = document.createElement('div');
+        c.className = 'doc-card';
+        c.innerHTML = `
+          <h3>${ep.title}</h3>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-2);">${ep.relativePath}</div>
+          <pre></pre>
+        `;
+        c.querySelector('pre').textContent = ep.preview;
+        stage.appendChild(c);
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // Sidebar Population & Blend Selection
+    // ------------------------------------------------------------------
+    function highlightLists() {
+      document.querySelectorAll('#blendList .asset-card').forEach((el) => {
+        el.classList.toggle('active', Number(el.dataset.idx) === state.activeBlendIdx);
+      });
+      document.querySelectorAll('#modelList .asset-card').forEach((el) => {
+        el.classList.toggle('active', el.dataset.id === state.activeModelId && state.activeTab === '3d');
+      });
+      document.querySelectorAll('#dailyList .asset-card').forEach((el) => {
+        el.classList.toggle('active', el.dataset.id === state.activeDailyId && state.activeTab === 'dailies');
+      });
+    }
+
+    function selectBlend(idx) {
+      const blend = DATA?.blends?.[idx];
+      if (!blend) return;
+      state.activeBlendIdx = idx;
+
+      // Specs Panel
+      $('specEngine').textContent = blend.renderEngine.replace('BLENDER_', '');
+      $('specRes').textContent = `${blend.resolution[0]}×${blend.resolution[1]} @${blend.fps}fps`;
+      $('specColor').textContent = `${blend.viewTransform}`;
+      $('specRig').textContent = `${blend.cameras.length} Cams / ${blend.lights.length} Lights`;
+
+      // Materials Panel
+      const matList = $('matList');
+      matList.innerHTML = '';
+      $('matCount').textContent = blend.materials.length;
+      blend.materials.forEach((m) => {
+        const row = document.createElement('div');
+        row.className = 'mat-row';
+        const swatch = document.createElement('div');
+        swatch.className = 'mat-swatch';
+        swatch.style.background = m.emissionColor || m.baseColor;
+        if (m.emissionStrength > 0) swatch.style.boxShadow = `0 0 8px ${m.emissionColor || m.baseColor}`;
+        row.innerHTML = `
+          <div class="mat-info">
+            <div class="mat-name">${m.name}</div>
+            <div class="mat-props">M:${m.metallic} R:${m.roughness}${m.emissionStrength > 0 ? ` · Emit ${m.emissionStrength}` : ''}</div>
+          </div>
+        `;
+        row.prepend(swatch);
+        row.onclick = () => toast(`${m.name} (${m.baseColor})`);
+        matList.appendChild(row);
+      });
+
+      // Models List
+      const modelList = $('modelList');
+      modelList.innerHTML = '';
+      $('modelCount').textContent = blend.models.length;
+      blend.models.forEach((m) => {
+        const card = document.createElement('div');
+        card.className = 'asset-card';
+        card.dataset.id = m.id;
+        const badgeCls = m.category === 'Character' ? 'char' : m.category === 'Props' ? 'prop' : 'scene';
+        card.innerHTML = `
+          <div class="asset-card-head">
+            <span class="asset-name">${m.title}</span>
+            <span class="badge ${badgeCls}">${m.category}</span>
+          </div>
+          <div class="asset-meta">
+            <span>${m.objectCount} objs</span>
+            <span>${m.sizeKB} KB</span>
+          </div>
+        `;
+        card.onclick = () => loadModelEntry(m);
+        modelList.appendChild(card);
+      });
+
+      // Dailies List
+      const dailyList = $('dailyList');
+      dailyList.innerHTML = '';
+      $('dailyCount').textContent = blend.dailies.length;
+      blend.dailies.forEach((d) => {
+        const card = document.createElement('div');
+        card.className = 'asset-card';
+        card.dataset.id = d.id;
+        card.innerHTML = `
+          <div class="asset-card-head">
+            <span class="asset-name">${d.title}</span>
+            <span class="badge render">${d.category === 'Camera Angle' ? 'CAM' : 'EEVEE'}</span>
+          </div>
+          <div class="asset-meta">
+            <span>${d.camera}</span>
+            <span>${d.sizeKB} KB</span>
+          </div>
+        `;
+        card.onclick = () => {
+          state.activeDailyId = d.id;
+          state.dailyCompare = false;
+          $('btnDailyCompare').classList.remove('active');
+          switchTab('dailies');
+          renderDailiesCanvas();
+          highlightLists();
+        };
+        dailyList.appendChild(card);
+      });
+
+      // Auto-select default Character turntable first (or first model)
+      if (blend.models.length > 0) {
+        state.activeDailyId = blend.dailies[0]?.id || null;
+        loadModelEntry(blend.models[0]);
+      }
+      renderDailiesCanvas();
+      highlightLists();
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.mode-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.stage-panel').forEach((p) => p.classList.toggle('active', p.id === `panel-${tab}`));
+      $('outlinerSection').style.display = tab === '3d' ? 'block' : 'none';
+      if (tab === '3d') resizeRenderer();
+      if (tab === 'dailies') renderDailiesCanvas();
+      highlightLists();
+    }
+
+    // ------------------------------------------------------------------
+    // Event Bindings
+    // ------------------------------------------------------------------
+    document.querySelectorAll('.mode-tab').forEach((btn) => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
+    });
+
+    document.querySelectorAll('#shadingGroup .hud-btn').forEach((btn) => {
+      btn.onclick = () => applyShadingMode(btn.dataset.shade);
+    });
+
+    document.querySelectorAll('#lightGroup .hud-btn').forEach((btn) => {
+      btn.onclick = () => applyLightingPreset(btn.dataset.light);
+    });
+
+    $('btnCutaway').onclick = () => applyCutaway(!state.cutaway);
+    $('btnGrid').onclick = () => {
+      state.showGrid = !state.showGrid;
+      gridGroup.visible = state.showGrid;
+      $('btnGrid').classList.toggle('active', state.showGrid);
+    };
+    $('btnTurntable').onclick = () => {
+      state.turntable = !state.turntable;
+      $('btnTurntable').classList.toggle('active', state.turntable);
+    };
+    $('btnResetCam').onclick = () => {
+      camera.position.copy(state.defaultCamPos);
+      controls.target.copy(state.defaultTarget);
+      controls.update();
+    };
+    $('btnMask916').onclick = () => {
+      state.mask916 = !state.mask916;
+      $('btnMask916').classList.toggle('active', state.mask916);
+      $('tiktokMask3d').classList.toggle('visible', state.mask916);
+    };
+    $('btnShowAllMeshes').onclick = () => {
+      if (!state.loadedRoot) return;
+      state.cutaway = false;
+      $('btnCutaway').classList.remove('active');
+      state.loadedRoot.traverse((o) => { if (o.isMesh) o.visible = true; });
+      renderOutliner();
+    };
+
+    $('expSlider').oninput = (e) => {
+      const val = parseFloat(e.target.value);
+      renderer.toneMappingExposure = val;
+      $('expVal').textContent = val.toFixed(2);
+    };
+
+    $('btnAnimPlay').onclick = () => {
+      state.animPlaying = !state.animPlaying;
+      $('btnAnimPlay').textContent = state.animPlaying ? 'Pause' : 'Play';
+    };
+    $('animSelect').onchange = (e) => playClip(Number(e.target.value));
+
+    // Dailies Controls
+    $('btnDailySafeZone').onclick = () => {
+      state.dailySafeZone = !state.dailySafeZone;
+      $('btnDailySafeZone').classList.toggle('active', state.dailySafeZone);
+      renderDailiesCanvas();
+    };
+    $('safeOpacitySlider').oninput = (e) => {
+      state.dailySafeOpacity = parseFloat(e.target.value);
+      document.querySelectorAll('.render-frame-wrap img.safe-overlay').forEach((img) => {
+        img.style.opacity = state.dailySafeOpacity;
+      });
+    };
+    $('btnDailyCompare').onclick = () => {
+      state.dailyCompare = !state.dailyCompare;
+      $('btnDailyCompare').classList.toggle('active', state.dailyCompare);
+      renderDailiesCanvas();
+    };
+
+    // Copy Sync Command & Viewport Screenshot
+    $('btnCopySync').onclick = () => {
+      const cmd = './scripts/sync_studio.sh';
+      navigator.clipboard?.writeText(cmd).then(() => toast(`Copied: ${cmd}`)).catch(() => toast(cmd));
+    };
+    $('btnScreenshot').onclick = () => {
+      renderer.render(scene, camera);
+      const link = document.createElement('a');
+      link.download = `maizen_3d_snap_${Date.now()}.png`;
+      link.href = renderer.domElement.toDataURL('image/png');
+      link.click();
+      toast('Saved 3D viewport PNG');
+    };
+
+    // Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (e.code === 'Space') { e.preventDefault(); $('btnTurntable').click(); }
+      else if (e.key.toLowerCase() === 'r') $('btnResetCam').click();
+      else if (e.key.toLowerCase() === 'g') $('btnGrid').click();
+      else if (e.key.toLowerCase() === 's') $('btnScreenshot').click();
+    });
+
+    // Drag & Drop custom .glb/.gltf files anywhere on the stage
+    const stageEl = $('centerStage');
+    stageEl.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      $('dropOverlay').classList.add('visible');
+    });
+    stageEl.addEventListener('dragleave', (e) => {
+      if (!stageEl.contains(e.relatedTarget)) $('dropOverlay').classList.remove('visible');
+    });
+    stageEl.addEventListener('drop', (e) => {
+      e.preventDefault();
+      $('dropOverlay').classList.remove('visible');
+      const file = e.dataTransfer?.files?.[0];
+      if (!file) return;
+      if (!/\.(glb|gltf)$/i.test(file.name)) {
+        toast('Drop a .glb or .gltf file (export from Blender via ./scripts/sync_studio.sh)');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        switchTab('3d');
+        loader.parse(reader.result, '', (gltf) => {
+          mountGltf(gltf, `Drop: ${file.name}`, 'turntable');
+          toast(`Loaded ${file.name}`);
+        }, () => toast('Could not parse dropped GLB'));
+      };
+      reader.readAsArrayBuffer(file);
+    });
+
+    // Resize & Render Loop
+    function resizeRenderer() {
+      const w = container.clientWidth || 800;
+      const h = container.clientHeight || 600;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+    window.addEventListener('resize', resizeRenderer);
+    resizeRenderer();
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = clock.getDelta();
+      if (state.mixer && state.animPlaying) state.mixer.update(dt);
+      if (state.turntable && state.loadedRoot) state.loadedRoot.rotation.y += dt * 0.65;
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // ------------------------------------------------------------------
+    // Boot from window.MAIZEN_STUDIO_DATA
+    // ------------------------------------------------------------------
+    function boot() {
+      if (!DATA) {
+        $('hudActiveModel').textContent = 'Run ./scripts/sync_studio.sh first';
+        toast('Missing studio/studio_data.js — run ./scripts/sync_studio.sh');
+        return;
+      }
+
+      $('seriesBadge').textContent = `${DATA.seriesName || 'STUDIO'} // BLENDER ${DATA.blenderVersion || ''}`;
+      $('syncStamp').textContent = `Synced: ${DATA.syncedAt}`;
+
+      const sz = safeZoneSrc();
+      if (sz) $('safeZoneImg3d').src = sz;
+
+      const blendList = $('blendList');
+      blendList.innerHTML = '';
+      $('blendCount').textContent = DATA.blends.length;
+      DATA.blends.forEach((b, i) => {
+        const card = document.createElement('div');
+        card.className = 'asset-card';
+        card.dataset.idx = i;
+        card.innerHTML = `
+          <div class="asset-card-head">
+            <span class="asset-name">${b.name}.blend</span>
+            <span class="badge">${b.sizeKB} KB</span>
+          </div>
+          <div class="asset-meta">
+            <span>${b.relativePath}</span>
+            <span>${b.totalTris.toLocaleString()} tris</span>
+          </div>
+        `;
+        card.onclick = () => selectBlend(i);
+        blendList.appendChild(card);
+      });
+
+      renderDocsTab();
+      if (DATA.blends.length > 0) selectBlend(0);
+    }
+
+    boot();
+  </script>
+</body>
+</html>

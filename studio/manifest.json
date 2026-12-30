@@ -1,0 +1,1100 @@
+{
+  "studioName": "Maizen Studios",
+  "seriesName": "RELAY 09",
+  "syncedAt": "2026-12-28 23:33:58",
+  "blenderBinary": "/home/mphatic/development/blender/blender",
+  "blenderVersion": "4.2.9",
+  "safeZoneOverlay": {
+    "relativePath": "templates/tiktok_safe_zone_1080x1920.png"
+  },
+  "blends": [
+    {
+      "id": "templates_maizen_tiktok_master",
+      "name": "maizen_tiktok_master",
+      "relativePath": "templates/maizen_tiktok_master.blend",
+      "sizeKB": 1403.3,
+      "modifiedAt": "2026-12-28 23:24",
+      "blenderVersion": "4.2.9",
+      "renderEngine": "BLENDER_EEVEE_NEXT",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fps": 24,
+      "frameRange": [
+        1,
+        1080
+      ],
+      "viewTransform": "AgX",
+      "look": "AgX - Punchy",
+      "totalVerts": 4414,
+      "totalTris": 8660,
+      "meshCount": 42,
+      "collections": [
+        {
+          "name": "00_Cameras",
+          "objects": 3,
+          "children": []
+        },
+        {
+          "name": "01_Set_Relay09_Booth",
+          "objects": 36,
+          "children": []
+        },
+        {
+          "name": "02_Characters",
+          "objects": 9,
+          "children": []
+        },
+        {
+          "name": "03_Lighting_Presets",
+          "objects": 0,
+          "children": [
+            "Light_01_Normal",
+            "Light_02_AlertRed",
+            "Light_03_AirlockGreen"
+          ]
+        },
+        {
+          "name": "04_Episode_Props",
+          "objects": 0,
+          "children": []
+        },
+        {
+          "name": "Light_01_Normal",
+          "objects": 5,
+          "children": []
+        },
+        {
+          "name": "Light_02_AlertRed",
+          "objects": 2,
+          "children": []
+        },
+        {
+          "name": "Light_03_AirlockGreen",
+          "objects": 2,
+          "children": []
+        }
+      ],
+      "cameras": [
+        {
+          "name": "CAM_Main_Hero",
+          "lensMm": 28.0,
+          "active": true
+        },
+        {
+          "name": "CAM_CloseUp_Airlock",
+          "lensMm": 45.0,
+          "active": false
+        },
+        {
+          "name": "CAM_CloseUp_Desk",
+          "lensMm": 42.0,
+          "active": false
+        }
+      ],
+      "lights": [
+        {
+          "name": "Key_OverheadSpot",
+          "lightType": "SPOT",
+          "energy": 280.0,
+          "color": "#ffb866",
+          "collections": [
+            "Light_01_Normal"
+          ]
+        },
+        {
+          "name": "Fill_CRT_Bounce",
+          "lightType": "AREA",
+          "energy": 42.0,
+          "color": "#ff8024",
+          "collections": [
+            "Light_01_Normal"
+          ]
+        },
+        {
+          "name": "Rim_AirlockCold",
+          "lightType": "SPOT",
+          "energy": 140.0,
+          "color": "#429ee5",
+          "collections": [
+            "Light_01_Normal"
+          ]
+        },
+        {
+          "name": "Fill_MiloFrontCool",
+          "lightType": "AREA",
+          "energy": 18.0,
+          "color": "#598cd1",
+          "collections": [
+            "Light_01_Normal"
+          ]
+        },
+        {
+          "name": "Accent_BulbRed",
+          "lightType": "POINT",
+          "energy": 26.0,
+          "color": "#ff1f14",
+          "collections": [
+            "Light_01_Normal"
+          ]
+        },
+        {
+          "name": "Alert_RedOverhead",
+          "lightType": "SPOT",
+          "energy": 340.0,
+          "color": "#ff140f",
+          "collections": [
+            "Light_02_AlertRed"
+          ]
+        },
+        {
+          "name": "Alert_RimCyan",
+          "lightType": "AREA",
+          "energy": 30.0,
+          "color": "#2e73bf",
+          "collections": [
+            "Light_02_AlertRed"
+          ]
+        },
+        {
+          "name": "Green_AirlockFlood",
+          "lightType": "SPOT",
+          "energy": 420.0,
+          "color": "#1fff73",
+          "collections": [
+            "Light_03_AirlockGreen"
+          ]
+        },
+        {
+          "name": "Green_CRT_Dim",
+          "lightType": "AREA",
+          "energy": 14.0,
+          "color": "#ff7a24",
+          "collections": [
+            "Light_03_AirlockGreen"
+          ]
+        }
+      ],
+      "actions": [],
+      "materials": [
+        {
+          "name": "MAT_Airlock_Bulb",
+          "baseColor": "#ff1a1a",
+          "metallic": 0.0,
+          "roughness": 0.2,
+          "emissionColor": "#ff1f14",
+          "emissionStrength": 9.0,
+          "users": 1
+        },
+        {
+          "name": "MAT_Airlock_FrostedGlass",
+          "baseColor": "#335257",
+          "metallic": 0.0,
+          "roughness": 0.42,
+          "emissionColor": "#142e33",
+          "emissionStrength": 0.6,
+          "users": 1
+        },
+        {
+          "name": "MAT_Airlock_Steel",
+          "baseColor": "#1c2125",
+          "metallic": 0.75,
+          "roughness": 0.42,
+          "emissionColor": null,
+          "emissionStrength": 0.0,
+          "users": 1
+        },
+        {
+          "name": "MAT_Booth_Floor",
+          "baseColor": "#0e1113",
+          "metallic": 0.55,
+          "roughness": 0.5,
+          "emissionColor": null,
+          "emissionStrength": 0.0,
+          "users": 1
+        },
+        {
+          "name": "MAT_Booth_Trim",
+          "baseColor": "#0a0d11",
+          "metallic": 0.65,
+          "roughness": 0.42,
+          "emissionColor": null,
+          "emissionStrength": 0.0,
+          "users": 21
+        },
+        {
+          "name": "MAT_Booth_Wall",
+          "baseColor": "#13181d",
+          "metallic": 0.35,
+          "roughness": 0.68,
+          "emissionColor": null,
+          "emissionStrength": 0.0,
+          "users": 4
+        },
+        {
+          "name": "MAT_Console_Desk",
+          "baseColor": "#1a1c20",
+          "metallic": 0.45,
+          "roughness": 0.48,
+          "emissionColor": null,
+          "emissionStrength": 0.0,
+          "users": 1
+        },
+        {
+          "name": "MAT_CRT_AmberGlow",
+          "baseColor": "#f2801f",
+          "metallic": 0.0,
+          "roughness": 0.18,
+          "emissionColor": "#ff851a",
+          "emissionStrength": 4.5,
+          "users": 1
+        },
+        {
+          "name": "MAT_CRT_Housing",
+          "baseColor": "#292824",
+          "metallic": 0.1,
+          "roughness": 0.6,
+          "emissionColor": null,
+          "emissionStrength": 0.0,
+          "users": 1
+        },
+        {
+          "name": "MAT_Day14_LED",
+          "baseColor": "#f21f1a",
+          "metallic": 0.0,
+          "roughness": 0.25,
+          "emissionColor": "#ff241a",
+          "emissionStrength": 6.0,
+          "users": 1
+        },
+        {
+          "name": "MAT_Hazard_Yellow",
+          "baseColor": "#bf850d",
+          "metallic": 0.1,
+          "roughness": 0.55,
+          "emissionColor": null,
+          "emissionStrength": 0.0,
+          "users": 1
+        },
+        {
+          "name": "MAT_Milo_Helmet",
+          "baseColor": "#b8b2a3",
+          "metallic": 0.15,
+          "roughness": 0.36,
+          "emissionColor": null,
+          "emissionStrength": 0.0,
+          "users": 2
+        },
+        {
+          "name": "MAT_Milo_Suit",
+          "baseColor": "#ad6b29",
+          "metallic": 0.05,
+          "roughness": 0.62,
+          "emissionColor": null,
+          "emissionStrength": 0.0,
+          "users": 1
+        },
+        {
+          "name": "MAT_Milo_Visor",
+          "baseColor": "#05080a",
+          "metallic": 0.25,
+          "roughness": 0.08,
+          "emissionColor": null,
+          "emissionStrength": 0.0,
+          "users": 1
+        },
+        {
+          "name": "MAT_Milo_VisorEyes",
+          "baseColor": "#ffcc59",
+          "metallic": 0.0,
+          "roughness": 0.1,
+          "emissionColor": "#ffbd47",
+          "emissionStrength": 8.5,
+          "users": 2
+        },
+        {
+          "name": "MAT_Overhead_Bulb",
+          "baseColor": "#ffd999",
+          "metallic": 0.0,
+          "roughness": 0.1,
+          "emissionColor": "#ffb861",
+          "emissionStrength": 10.0,
+          "users": 1
+        },
+        {
+          "name": "MAT_Prop_Mug",
+          "baseColor": "#c7c2b2",
+          "metallic": 0.0,
+          "roughness": 0.32,
+          "emissionColor": null,
+          "emissionStrength": 0.0,
+          "users": 1
+        },
+        {
+          "name": "MAT_Rec_LED",
+          "baseColor": "#ff1414",
+          "metallic": 0.0,
+          "roughness": 0.2,
+          "emissionColor": "#ff1414",
+          "emissionStrength": 12.0,
+          "users": 1
+        }
+      ],
+      "objects": [
+        {
+          "name": "Booth_Floor",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Floor"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "Booth_Ceiling",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Trim"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "Booth_BackWall",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Wall"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "Booth_FrontWall",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Wall"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "Booth_LeftWall",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Wall"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "Booth_RightWall",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Wall"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "Rib_Ceiling_-1.6",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Trim"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "Rib_Left_-1.6",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Trim"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "Rib_Right_-1.6",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Trim"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "Rib_Ceiling_+0.0",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Trim"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "Rib_Left_+0.0",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Trim"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "Rib_Right_+0.0",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Trim"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "Rib_Ceiling_+1.6",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Trim"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "Rib_Left_+1.6",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Trim"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "Rib_Right_+1.6",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Trim"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "AirlockB_Frame",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Trim"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "AirlockB_DoorSlab",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Airlock_Steel"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "AirlockB_StripeLow",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Hazard_Yellow"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "AirlockB_WindowFrame",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Trim"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "AirlockB_FrostedGlass",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Airlock_FrostedGlass"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "AirlockB_LightHousing",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Trim"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "AirlockB_StatusBulb",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Airlock_Bulb"
+          ],
+          "verts": 362,
+          "tris": 720
+        },
+        {
+          "name": "Clock_Housing",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Trim"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "Clock_Text_DAY14",
+          "type": "FONT",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Day14_LED"
+          ],
+          "verts": 0,
+          "tris": 0
+        },
+        {
+          "name": "Console_DeskTop",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Console_Desk"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "Console_DeskLeftLeg",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Trim"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "Console_DeskRightLeg",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Trim"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "Console_ControlSlope",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Trim"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "CRT_Body",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_CRT_Housing"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "CRT_Screen",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_CRT_AmberGlow"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "TapeDeck_Body",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Trim"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "TapeDeck_RecLED",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Rec_LED"
+          ],
+          "verts": 362,
+          "tris": 720
+        },
+        {
+          "name": "Prop_CoffeeMug_01",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Prop_Mug"
+          ],
+          "verts": 40,
+          "tris": 76
+        },
+        {
+          "name": "Lamp_Cord",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Trim"
+          ],
+          "verts": 24,
+          "tris": 44
+        },
+        {
+          "name": "Lamp_Shade",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Booth_Trim"
+          ],
+          "verts": 40,
+          "tris": 76
+        },
+        {
+          "name": "Lamp_Bulb",
+          "type": "MESH",
+          "collections": [
+            "01_Set_Relay09_Booth"
+          ],
+          "materials": [
+            "MAT_Overhead_Bulb"
+          ],
+          "verts": 362,
+          "tris": 720
+        },
+        {
+          "name": "Milo_Root",
+          "type": "EMPTY",
+          "collections": [
+            "02_Characters"
+          ],
+          "materials": [],
+          "verts": 0,
+          "tris": 0
+        },
+        {
+          "name": "Milo_Stool",
+          "type": "MESH",
+          "collections": [
+            "02_Characters"
+          ],
+          "materials": [
+            "MAT_Booth_Trim"
+          ],
+          "verts": 40,
+          "tris": 76
+        },
+        {
+          "name": "Milo_Torso",
+          "type": "MESH",
+          "collections": [
+            "02_Characters"
+          ],
+          "materials": [
+            "MAT_Milo_Suit"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "Milo_Backpack",
+          "type": "MESH",
+          "collections": [
+            "02_Characters"
+          ],
+          "materials": [
+            "MAT_Milo_Helmet"
+          ],
+          "verts": 56,
+          "tris": 108
+        },
+        {
+          "name": "Milo_Head_CTRL",
+          "type": "EMPTY",
+          "collections": [
+            "02_Characters"
+          ],
+          "materials": [],
+          "verts": 0,
+          "tris": 0
+        },
+        {
+          "name": "Milo_Helmet",
+          "type": "MESH",
+          "collections": [
+            "02_Characters"
+          ],
+          "materials": [
+            "MAT_Milo_Helmet"
+          ],
+          "verts": 362,
+          "tris": 720
+        },
+        {
+          "name": "Milo_Visor",
+          "type": "MESH",
+          "collections": [
+            "02_Characters"
+          ],
+          "materials": [
+            "MAT_Milo_Visor"
+          ],
+          "verts": 362,
+          "tris": 720
+        },
+        {
+          "name": "Milo_Eye_L",
+          "type": "MESH",
+          "collections": [
+            "02_Characters"
+          ],
+          "materials": [
+            "MAT_Milo_VisorEyes"
+          ],
+          "verts": 362,
+          "tris": 720
+        },
+        {
+          "name": "Milo_Eye_R",
+          "type": "MESH",
+          "collections": [
+            "02_Characters"
+          ],
+          "materials": [
+            "MAT_Milo_VisorEyes"
+          ],
+          "verts": 362,
+          "tris": 720
+        },
+        {
+          "name": "Key_OverheadSpot",
+          "type": "LIGHT",
+          "collections": [
+            "Light_01_Normal"
+          ],
+          "materials": [],
+          "verts": 0,
+          "tris": 0
+        },
+        {
+          "name": "Fill_CRT_Bounce",
+          "type": "LIGHT",
+          "collections": [
+            "Light_01_Normal"
+          ],
+          "materials": [],
+          "verts": 0,
+          "tris": 0
+        },
+        {
+          "name": "Rim_AirlockCold",
+          "type": "LIGHT",
+          "collections": [
+            "Light_01_Normal"
+          ],
+          "materials": [],
+          "verts": 0,
+          "tris": 0
+        },
+        {
+          "name": "Fill_MiloFrontCool",
+          "type": "LIGHT",
+          "collections": [
+            "Light_01_Normal"
+          ],
+          "materials": [],
+          "verts": 0,
+          "tris": 0
+        },
+        {
+          "name": "Accent_BulbRed",
+          "type": "LIGHT",
+          "collections": [
+            "Light_01_Normal"
+          ],
+          "materials": [],
+          "verts": 0,
+          "tris": 0
+        },
+        {
+          "name": "Alert_RedOverhead",
+          "type": "LIGHT",
+          "collections": [
+            "Light_02_AlertRed"
+          ],
+          "materials": [],
+          "verts": 0,
+          "tris": 0
+        },
+        {
+          "name": "Alert_RimCyan",
+          "type": "LIGHT",
+          "collections": [
+            "Light_02_AlertRed"
+          ],
+          "materials": [],
+          "verts": 0,
+          "tris": 0
+        },
+        {
+          "name": "Green_AirlockFlood",
+          "type": "LIGHT",
+          "collections": [
+            "Light_03_AirlockGreen"
+          ],
+          "materials": [],
+          "verts": 0,
+          "tris": 0
+        },
+        {
+          "name": "Green_CRT_Dim",
+          "type": "LIGHT",
+          "collections": [
+            "Light_03_AirlockGreen"
+          ],
+          "materials": [],
+          "verts": 0,
+          "tris": 0
+        },
+        {
+          "name": "CAM_Main_Hero",
+          "type": "CAMERA",
+          "collections": [
+            "00_Cameras"
+          ],
+          "materials": [],
+          "verts": 0,
+          "tris": 0
+        },
+        {
+          "name": "CAM_CloseUp_Airlock",
+          "type": "CAMERA",
+          "collections": [
+            "00_Cameras"
+          ],
+          "materials": [],
+          "verts": 0,
+          "tris": 0
+        },
+        {
+          "name": "CAM_CloseUp_Desk",
+          "type": "CAMERA",
+          "collections": [
+            "00_Cameras"
+          ],
+          "materials": [],
+          "verts": 0,
+          "tris": 0
+        }
+      ],
+      "models": [
+        {
+          "id": "templates_maizen_tiktok_master_characters",
+          "title": "Milo \u2014 Character Turntable",
+          "category": "Character",
+          "mode": "turntable",
+          "relativePath": "studio/models/templates_maizen_tiktok_master_characters.glb",
+          "sizeKB": 95.8,
+          "objectCount": 9
+        },
+        {
+          "id": "templates_maizen_tiktok_master_props",
+          "title": "Hero Console, Airlock & Props",
+          "category": "Props",
+          "mode": "turntable",
+          "relativePath": "studio/models/templates_maizen_tiktok_master_props.glb",
+          "sizeKB": 166.0,
+          "objectCount": 20
+        },
+        {
+          "id": "templates_maizen_tiktok_master_scene",
+          "title": "maizen_tiktok_master \u2014 Full 3D Scene",
+          "category": "Full Scene",
+          "mode": "scene",
+          "relativePath": "studio/models/templates_maizen_tiktok_master_scene.glb",
+          "sizeKB": 399.9,
+          "objectCount": 45
+        }
+      ],
+      "dailies": [
+        {
+          "id": "templates_maizen_tiktok_master_light_01_normal",
+          "title": "CAM_Main_Hero \u2014 01 Normal",
+          "category": "Lighting Mood",
+          "camera": "CAM_Main_Hero",
+          "preset": "Light_01_Normal",
+          "relativePath": "studio/renders/templates_maizen_tiktok_master_light_01_normal.png",
+          "sizeKB": 477.1
+        },
+        {
+          "id": "templates_maizen_tiktok_master_light_02_alertred",
+          "title": "CAM_Main_Hero \u2014 02 AlertRed",
+          "category": "Lighting Mood",
+          "camera": "CAM_Main_Hero",
+          "preset": "Light_02_AlertRed",
+          "relativePath": "studio/renders/templates_maizen_tiktok_master_light_02_alertred.png",
+          "sizeKB": 415.6
+        },
+        {
+          "id": "templates_maizen_tiktok_master_light_03_airlockgreen",
+          "title": "CAM_Main_Hero \u2014 03 AirlockGreen",
+          "category": "Lighting Mood",
+          "camera": "CAM_Main_Hero",
+          "preset": "Light_03_AirlockGreen",
+          "relativePath": "studio/renders/templates_maizen_tiktok_master_light_03_airlockgreen.png",
+          "sizeKB": 459.2
+        },
+        {
+          "id": "templates_maizen_tiktok_master_cam_closeup_airlock",
+          "title": "CloseUp Airlock",
+          "category": "Camera Angle",
+          "camera": "CAM_CloseUp_Airlock",
+          "preset": "Normal",
+          "relativePath": "studio/renders/templates_maizen_tiktok_master_cam_closeup_airlock.png",
+          "sizeKB": 449.2
+        },
+        {
+          "id": "templates_maizen_tiktok_master_cam_closeup_desk",
+          "title": "CloseUp Desk",
+          "category": "Camera Angle",
+          "camera": "CAM_CloseUp_Desk",
+          "preset": "Normal",
+          "relativePath": "studio/renders/templates_maizen_tiktok_master_cam_closeup_desk.png",
+          "sizeKB": 496.4
+        }
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "folder": "ep01_the_airlock_rule",
+      "title": "Episode 01 \u2014 \"The Airlock Rule\"",
+      "relativePath": "episodes/ep01_the_airlock_rule/script_and_shots.md",
+      "preview": "# Episode 01 \u2014 \"The Airlock Rule\"\n\n- **Series:** `RELAY 09` (`LOG 01`)\n- **Target Runtime:** ~43 seconds (~108 words)\n- **Testing Variable:** *Rules / Manual Curiosity Hook*\n- **New Props Needed (Beyond Anchor Set):** 1 frosted glass handprint texture/decal + green emission keyframe on Airlock B lamp.\n- **Hidden Easter Egg:** On Shot 2 (`0:06`), the wall display behind Milo reads `DAY 14`. On Shot 6 (`0:35`), a faint second silhouette outline appears behind the frosted glass for **6 frames** when the lamp flickers.\n\n---\n\n## 1. Voiceover Script (Record First \u2014 Radio-Play Lock)\n\n> *(0.15s crisp cassette tape CLICK)*\n>\n> **[0:00\u20130:04 | HOOK]**  \n> \"The manual for Relay 09 is four hundred pages long, and only one sentence is highlighted in red.\"\n>\n> **[0:04\u20130:11 | RULE]**  \n> \"If the Airlock B light turns green from the *outside*... do not look through the glass.\"\n>\n> **[0:11\u20130:18 | CONTEXT]**  \n> \"We're nine million miles past the last shipping lane. There are no supply pods. No rescue ships. Just me, shutting down dead antennas.\"\n>\n> **[0:18\u20130:27 | PATTERN INTERRUPT + ESCALATION]**  \n> *(Station hum drops. Heavy metallic THUNK. Green light floods the room.)*  \n> \"Ten minutes ago... the light turned green.\"\n>\n> **[0:27\u20130:36 | TENSION]**  \n> \"I kept my eyes on the desk. Kept breathing. Told myself it was a sensor fault... until three slow knocks echoed through the hull.\"\n>\n> **[0:36\u20130:43 | TWIST & HARD CUT]**  \n> *(Dead silence \u2014 0.4s \u2014 then muffled tapping on glass)*  \n> \"There's no air outside Relay 09. Sound can't travel through space... unless it's already inside the lock.\"\n>\n> *(Sharp tape STOP click + cut to black)*\n\n---\n\n## 2. 7-Shot Blender Storyboard (6\u20138 Shot Cap)\n\n| Shot | Time | Camera Framing & Move | Action / Lighting Cue | SFX / Audio |\n| :--- | :--- | :--- | :--- | :--- |\n| **01** | 0:00\u20130:04 | Tight close-up on Airlock B status bulb (`RED`) slowly pushing in. | Bulb sits menacingly in cold shadows; subtle dust motes in volumetric beam. | Cassette `CLICK` + deep station drone. |\n| **02** | 0:04\u20130:11 | Medium-wide behind Milo seated at console; Airlock B door looms behind/left. | Milo glances briefly over shoulder, then back to amber CRT monitor. *(Wall clock shows `DAY 14`.)* | Low CRT hum + faint metallic creak. |\n| **03** | 0:11\u20130:18 | Side porthole shot: Milo's glowing visor eyes reflected in black space glass; distant red beacon blinks once. | Slow camera drift left. Pure scale & isolation. | Soft muffled heartbeat + distant radar ping. |"
+    },
+    {
+      "folder": "ep02_tape_14",
+      "title": "Episode 02 \u2014 \"Tape #14\"",
+      "relativePath": "episodes/ep02_tape_14/script_and_shots.md",
+      "preview": "# Episode 02 \u2014 \"Tape #14\"\n\n- **Series:** `RELAY 09` (`LOG 02`)\n- **Target Runtime:** ~45 seconds (~115 words)\n- **Testing Variable:** *Impossible Object / Found-Audio Horror Hook*\n- **New Props Needed (Beyond Anchor Set):** 1 bright red cassette tape mesh on the desk labeled `DAY 15` (simple beveled box + emissive/printed label texture).\n- **Hidden Easter Egg:** Milo says it's *\"Day 15\"*, yet the digital wall display behind him in Shot 2 **still reads `DAY 14`**.\n\n---\n\n## 1. Voiceover Script (Record First \u2014 Radio-Play Lock)\n\n> *(0.15s crisp cassette tape CLICK)*\n>\n> **[0:00\u20130:04 | HOOK]**  \n> \"This morning I found a cassette tape sitting on my console... recorded in my own voice.\"\n>\n> **[0:04\u20130:11 | STAKES]**  \n> \"The timestamp says tomorrow at 2:11 AM. Which is impossible, because today is Day 15 \u2014 and I haven't touched the recorder since last night.\"\n>\n> **[0:11\u20130:19 | ESCALATION]**  \n> \"I told myself to wipe it. Burn the magnetics and go back to shutting down the antennas. Instead... I hit play.\"\n>\n> **[0:19\u20130:28 | PATTERN INTERRUPT \u2014 THE TAPE PLAYS]**  \n> *(Heavy mechanical button CLACK. Tape hiss. A distorted, panicked version of Milo's own voice comes through the speaker:)*  \n> **[TAPE VOICE]:** *\"\u2014if you're listening to this, don't check the porthole. Whatever you do, don't let it know you saw it\u2014\"*\n>\n> **[0:28\u20130:36 | REALIZATION]**  \n> *(Tape warps and snaps to static.)*  \n> \"My voice on the tape stopped mid-sentence. Like someone pulled the plug from behind the chair.\"\n>\n> **[0:36\u20130:45 | TWIST & HARD CUT]**  \n> *(Dead silence \u2014 0.4s \u2014 then soft rhythmic scraping on the glass behind him)*  \n> \"I reached forward to eject the tape... and realized the record button was already pressed down. And the red light was blinking.\"\n>\n> *(Loud tape STOP click + cut to black)*\n\n---\n\n## 2. 7-Shot Blender Storyboard\n\n| Shot | Time | Camera Framing & Move | Action / Lighting Cue | SFX / Audio |\n| :--- | :--- | :--- | :--- | :--- |\n| **01** | 0:00\u20130:04 | Macro top-down push-in on a lone **red cassette tape** on the dark metal console; hand-scrawled label reads `DAY 15 // 02:11`. | Warm amber CRT spill across the plastic casing; shallow depth of field. | Cassette `CLICK` + faint magnetic hum. |\n| **02** | 0:04\u20130:11 | Medium shot of Milo looking down at the tape. **Wall clock in soft focus behind him clearly reads `DAY 14`.** | Milo's head tilts slightly in disbelief; visor eyes widen. | Soft station ambience. |"
+    },
+    {
+      "folder": "ep03_the_second_mug",
+      "title": "Episode 03 \u2014 \"The Second Mug\"",
+      "relativePath": "episodes/ep03_the_second_mug/script_and_shots.md",
+      "preview": "# Episode 03 \u2014 \"The Second Mug\"\n\n- **Series:** `RELAY 09` (`LOG 03`)\n- **Target Runtime:** ~45 seconds (~112 words)\n- **Testing Variable:** *Paranoia / Continuity Twist Hook (Reveals the Running `DAY 14` Clue)*\n- **New Props Needed (Beyond Anchor Set):** 1 simple ceramic mug (duplicate existing mug + add faint animated steam wisps / shader noise) + 1 yellow sticky note on CRT monitor.\n- **Hidden Easter Egg:** On the sticky note in Shot 5 (`0:31`), small text in the bottom corner says `ATTEMPT #47`.\n\n---\n\n## 1. Voiceover Script (Record First \u2014 Radio-Play Lock)\n\n> *(0.15s crisp cassette tape CLICK)*\n>\n> **[0:00\u20130:04 | HOOK]**  \n> \"I live completely alone on Relay 09... so why are there two steaming coffee mugs on my desk?\"\n>\n> **[0:04\u20130:11 | STAKES]**  \n> \"One's mine \u2014 chipped handle, cold since midnight. The other is sitting right next to the airlock override... still hot.\"\n>\n> **[0:11\u20130:19 | INVESTIGATION]**  \n> \"I checked the crew manifest. One soul on board. Checked the life-support logs \u2014 oxygen consumption doubled at 3:14 AM.\"\n>\n> **[0:19\u20130:29 | PATTERN INTERRUPT \u2014 THE CLOCK]**  \n> *(Amber monitor flickers harshly. Milo whips his head up.)*  \n> \"That's when I finally looked up at the shift calendar on the wall. The one I've been ignoring all week.\"\n>\n> **[0:29\u20130:37 | REVEAL]**  \n> \"It says Day 14. Same as yesterday. Same as last Tuesday. The station clock isn't broken \u2014 it's resetting every twenty-four hours.\"\n>\n> **[0:37\u20130:45 | CLIFFHANGER PAYOFF]**  \n> *(Dead silence \u2014 0.4s \u2014 soft ceramic CLINK)*  \n> \"And stuck to the bottom of the warm mug is a note in my own handwriting: *'Hide before 3:14. The other one remembers.'*\"\n>\n> *(Alarm beep once + hard cut to black)*\n\n---\n\n## 2. 7-Shot Blender Storyboard\n\n| Shot | Time | Camera Framing & Move | Action / Lighting Cue | SFX / Audio |\n| :--- | :--- | :--- | :--- | :--- |\n| **01** | 0:00\u20130:04 | Low dramatic dolly across the console: chipped cold mug in foreground -> rack focus to a **second mug** gently steaming beside the red override switch. | Strong warm rim lighting catching translucent rising steam plane/volume. | Cassette `CLICK` + tense low cello/synth pulse. |\n| **02** | 0:04\u20130:11 | Medium shot of Milo standing behind desk, slowly looking back and forth between the two mugs. | Stylized stepped head movement; quiet tension. | Ambient hum. |\n| **03** | 0:11\u20130:19 | Tight angled close-up on the glowing CRT monitor showing `CREW: 01` flickering against an `O2 DRAW: 204%` warning bar turning red. | Scanline glow + subtle camera drift. | Crisp CRT static buzz + faint double beep. |"
+    }
+  ]
+}
