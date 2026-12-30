@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.blend1
+*.blend2
+*.mp4
+*.mkv
+*.mov
+*.wav
+*.zip
+*.tar.gz
+.DS_Store
+.env
+.env.*
