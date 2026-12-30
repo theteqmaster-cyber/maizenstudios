@@ -13,3 +13,7 @@ maizen studios , blender animation studios
 - **TikTok Safe-Zone Overlay (`1080×1920`):** [`templates/tiktok_safe_zone_1080x1920.png`](templates/tiktok_safe_zone_1080x1920.png)
 - **90-Day Analytics Tracker:** [`tracker/analytics_log.csv`](tracker/analytics_log.csv)
 
+
+---
+
+*Built by **Mphathisi Ndlovu** (`Teqmaster` / `Mphatic`) under **M.P.A.S** · [mphathisi.com](https://mphathisi.com) · [iDevMight29K](https://idevmight29k.vercel.app) · [@theteqmaster-cyber](https://github.com/theteqmaster-cyber)*
